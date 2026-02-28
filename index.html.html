@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rashtra Gaurav Olympiad — Booklet Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tiro+Devanagari+Hindi&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --saffron-light: #FF9340;
+    --saffron-pale: #FFF0E0;
+    --green: #138808;
+    --green-dark: #0a5c05;
+    --green-light: #e8f5e0;
+    --navy: #1a1a2e;
+    --navy-light: #16213e;
+    --gold: #C8971F;
+    --gold-light: #F2D06B;
+    --cream: #FDF6E3;
+    --white: #FFFFFF;
+    --text-dark: #1a1204;
+    --ashoka: #000080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0d0d;
+    font-family: 'Crimson Pro', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,107,0,0.3);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--gold-light), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-pages {
+    display: flex;
+    gap: 6px;
+  }
+  .nav-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,107,0,0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    transition: all 0.3s;
+  }
+  .nav-dot:hover, .nav-dot.active {
+    border-color: var(--saffron);
+    background: var(--saffron);
+    color: white;
+  }
+
+  /* PAGES CONTAINER */
+  .booklet {
+    padding-top: 60px;
+  }
+
+  /* ======= PAGE 1 — COVER ======= */
+  .page-1 {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mandala-bg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,151,31,0.15);
+    animation: spin 60s linear infinite;
+  }
+  .mandala-bg::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,151,31,0.1);
+  }
+  .mandala-bg::after {
+    content: '';
+    position: absolute;
+    inset: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,151,31,0.08);
+  }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  /* Tricolor band */
+  .triband {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--saffron) 33.3%, white 33.3% 66.6%, var(--green) 66.6%);
+  }
+  .triband-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--saffron) 33.3%, white 33.3% 66.6%, var(--green) 66.6%);
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 60px 40px;
+    max-width: 800px;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,151,31,0.4);
+    padding: 8px 24px;
+    border-radius: 40px;
+    margin-bottom: 36px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .cover-hindi {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 110px);
+    letter-spacing: 6px;
+    line-height: 0.9;
+    margin-bottom: 8px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .cover-title .word-rashtra { color: var(--saffron); }
+  .cover-title .word-gaurav { color: white; }
+  .cover-title .word-olympiad { color: var(--green); }
+
+  .cover-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    margin: 20px 0 40px;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  /* Ashoka Chakra SVG */
+  .chakra-wrap {
+    margin: 30px auto;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .chakra {
+    width: 100px; height: 100px;
+    animation: spin 10s linear infinite;
+    opacity: 0.8;
+  }
+
+  .cover-fighters {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .fighter-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+  }
+
+  .cover-year {
+    margin-top: 50px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 8px;
+    color: rgba(255,255,255,0.25);
+    animation: fadeUp 1s 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ======= PAGE 2 — PLEDGE + LETTER ======= */
+  .page-2 {
+    min-height: 100vh;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .page-section-left {
+    background: var(--saffron);
+    padding: 80px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-section-left::before {
+    content: '🇮🇳';
+    position: absolute;
+    font-size: 400px;
+    opacity: 0.05;
+    bottom: -80px;
+    right: -80px;
+  }
+
+  .section-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 20px;
+  }
+  .left-tag { color: white; }
+  .right-tag { color: var(--saffron); }
+
+  .pledge-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 30px;
+    line-height: 1.1;
+  }
+
+  .pledge-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.9);
+    border-left: 3px solid rgba(255,255,255,0.4);
+    padding-left: 20px;
+  }
+
+  .did-you-know {
+    margin-top: 40px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .dyk-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .dyk-fact {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--gold-light);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .page-section-right {
+    background: var(--cream);
+    padding: 80px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .letter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  .letter-title em {
+    color: var(--saffron);
+    font-style: normal;
+  }
+
+  .letter-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #3a2e1a;
+  }
+  .letter-body p { margin-bottom: 18px; }
+  .letter-body .highlight {
+    color: var(--green-dark);
+    font-weight: 600;
+  }
+
+  .letter-sig {
+    margin-top: 30px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--saffron);
+  }
+
+  /* ======= PAGE 3 — TIMELINE ======= */
+  .page-3 {
+    min-height: 100vh;
+    background: var(--navy-light);
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .page-header .page-num {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .page-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    letter-spacing: 4px;
+    color: white;
+    line-height: 1;
+  }
+  .page-header h2 span { color: var(--saffron); }
+  .page-header p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.45);
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--saffron), var(--gold), var(--green));
+    transform: translateX(-50%);
+  }
+
+  .tl-item {
+    display: flex;
+    margin-bottom: 36px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+  .tl-item:nth-child(1) { animation-delay: 0.1s; }
+  .tl-item:nth-child(2) { animation-delay: 0.2s; }
+  .tl-item:nth-child(3) { animation-delay: 0.3s; }
+  .tl-item:nth-child(4) { animation-delay: 0.4s; }
+  .tl-item:nth-child(5) { animation-delay: 0.5s; }
+  .tl-item:nth-child(6) { animation-delay: 0.6s; }
+  .tl-item:nth-child(7) { animation-delay: 0.7s; }
+  .tl-item:nth-child(8) { animation-delay: 0.8s; }
+
+  .tl-item.left { flex-direction: row-reverse; }
+  .tl-item.right { flex-direction: row; }
+
+  .tl-content {
+    width: 44%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px 22px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .tl-content:hover {
+    background: rgba(255,107,0,0.08);
+    border-color: rgba(255,107,0,0.3);
+    transform: scale(1.02);
+  }
+
+  .tl-item.left .tl-content { margin-right: 6%; }
+  .tl-item.right .tl-content { margin-left: 6%; }
+
+  .tl-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--saffron);
+    letter-spacing: 2px;
+  }
+  .tl-event {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    margin: 4px 0;
+  }
+  .tl-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    transform: translateX(-50%);
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 3px solid var(--navy-light);
+    z-index: 2;
+  }
+
+  /* ======= PAGE 4 — FREEDOM FIGHTER PROFILES ======= */
+  .page-4 {
+    background: var(--cream);
+    padding: 80px 60px;
+    position: relative;
+  }
+
+  .page-4 .page-header h2 { color: var(--navy); }
+  .page-4 .page-header .page-num { color: var(--saffron); }
+  .page-4 .page-header p { color: rgba(0,0,0,0.45); }
+
+  .fighters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .fighter-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    transition: all 0.4s;
+    cursor: default;
+    position: relative;
+  }
+  .fighter-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+  }
+
+  .fighter-card-header {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fc-h-saffron { background: linear-gradient(135deg, #FF6B00 0%, #FF9340 100%); }
+  .fc-h-green { background: linear-gradient(135deg, #138808 0%, #2db34a 100%); }
+  .fc-h-navy { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+  .fc-h-gold { background: linear-gradient(135deg, #8B6914 0%, #C8971F 100%); }
+  .fc-h-maroon { background: linear-gradient(135deg, #7a1724 0%, #b52233 100%); }
+  .fc-h-purple { background: linear-gradient(135deg, #4a1472 0%, #7b2fbe 100%); }
+
+  .fighter-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    border: 3px solid rgba(255,255,255,0.3);
+  }
+
+  .fighter-region-tag {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: rgba(0,0,0,0.2);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .fighter-card-body {
+    padding: 20px;
+  }
+  .fc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .fc-years {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--saffron);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .fc-row {
+    margin-bottom: 10px;
+  }
+  .fc-row-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.35);
+    margin-bottom: 3px;
+  }
+  .fc-row-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 14px;
+    color: #2a2a2a;
+    line-height: 1.5;
+  }
+
+  .fc-legacy {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: var(--saffron-pale);
+    border-left: 3px solid var(--saffron);
+    border-radius: 0 6px 6px 0;
+    font-family: 'Crimson Pro', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--saffron);
+    line-height: 1.4;
+  }
+
+  /* ======= PAGE 5 — OTHER FRONTS ======= */
+  .page-5 {
+    min-height: 100vh;
+    background: var(--navy);
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fronts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .front-card {
+    border-radius: 16px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .front-card:hover { transform: scale(1.02); }
+
+  .front-card::before {
+    content: attr(data-icon);
+    position: absolute;
+    top: -10px; right: -10px;
+    font-size: 120px;
+    opacity: 0.07;
+    line-height: 1;
+  }
+
+  .fc-social { background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,147,64,0.05)); border: 1px solid rgba(255,107,0,0.2); }
+  .fc-literary { background: linear-gradient(135deg, rgba(200,151,31,0.15), rgba(200,151,31,0.05)); border: 1px solid rgba(200,151,31,0.2); }
+  .fc-international { background: linear-gradient(135deg, rgba(19,136,8,0.15), rgba(19,136,8,0.05)); border: 1px solid rgba(19,136,8,0.2); }
+  .fc-economic { background: linear-gradient(135deg, rgba(100,100,255,0.15), rgba(100,100,255,0.05)); border: 1px solid rgba(100,100,255,0.2); }
+
+  .front-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .front-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+  .fc-social .front-title { color: var(--saffron-light); }
+  .fc-literary .front-title { color: var(--gold-light); }
+  .fc-international .front-title { color: #5fce7a; }
+  .fc-economic .front-title { color: #8fb8ff; }
+
+  .front-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .front-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .front-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .front-name-chip {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .fc-social .front-name-chip { background: rgba(255,107,0,0.2); color: var(--saffron-light); border: 1px solid rgba(255,107,0,0.3); }
+  .fc-literary .front-name-chip { background: rgba(200,151,31,0.2); color: var(--gold-light); border: 1px solid rgba(200,151,31,0.3); }
+  .fc-international .front-name-chip { background: rgba(19,136,8,0.2); color: #5fce7a; border: 1px solid rgba(19,136,8,0.3); }
+  .fc-economic .front-name-chip { background: rgba(100,100,255,0.2); color: #8fb8ff; border: 1px solid rgba(100,100,255,0.3); }
+
+  .front-closing {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    text-align: center;
+  }
+  .front-closing-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+  .front-closing-text strong {
+    color: var(--gold-light);
+    font-style: normal;
+  }
+
+  /* ======= PAGE 6 — QUESTION PAPER DEMO ======= */
+  .page-6 {
+    min-height: 100vh;
+    background: white;
+    padding: 80px 60px;
+    position: relative;
+  }
+
+  .paper-header-bar {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 28px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ph-left .ph-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: white;
+  }
+  .ph-left .ph-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--saffron);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .ph-right {
+    display: flex;
+    gap: 24px;
+  }
+  .ph-stat {
+    text-align: center;
+  }
+  .ph-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .ph-stat-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Tier tabs */
+  .tier-tabs {
+    display: flex;
+    gap: 8px;
+    max-width: 900px;
+    margin: 0 auto 32px;
+  }
+  .tier-tab {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid rgba(0,0,0,0.1);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(0,0,0,0.4);
+  }
+  .tier-tab:hover { border-color: var(--saffron); color: var(--saffron); }
+  .tier-tab.active { background: var(--saffron); border-color: var(--saffron); color: white; }
+  .tier-tab .tier-label { display: block; font-size: 10px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
+
+  .questions-area {
+    max-width: 900px;
+    margin: 0 auto;
+    display: none;
+  }
+  .questions-area.active { display: block; }
+
+  .q-section-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    padding: 8px 0;
+    border-bottom: 2px solid var(--saffron-pale);
+    margin-bottom: 20px;
+    margin-top: 30px;
+  }
+
+  .q-item {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .q-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--saffron);
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    color: var(--text-dark);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .q-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .q-opt {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(0,0,0,0.6);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .q-opt:hover { border-color: var(--saffron); color: var(--saffron); }
+  .q-opt.correct { background: var(--green-light); border-color: var(--green); color: var(--green-dark); }
+  .q-opt-letter {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .q-match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .q-match-item {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(0,0,0,0.7);
+  }
+
+  .q-essay-box {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 100px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    color: rgba(0,0,0,0.25);
+    font-style: italic;
+    line-height: 2;
+    background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(0,0,0,0.06) 31px, rgba(0,0,0,0.06) 32px);
+  }
+
+  /* ======= PAGE 7 — PARENT GUIDE ======= */
+  .page-7 {
+    min-height: 80vh;
+    background: linear-gradient(135deg, var(--green-dark) 0%, #0d4a08 100%);
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-7::before {
+    content: '🌿';
+    position: absolute;
+    font-size: 600px;
+    opacity: 0.03;
+    top: -100px; left: -100px;
+    line-height: 1;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+  }
+  .guide-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .guide-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-4px);
+  }
+  .guide-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(255,255,255,0.1);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .guide-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .guide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+  }
+  .guide-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .final-question {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 60px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+  }
+  .final-q-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .final-q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  .final-q-sub {
+    margin-top: 20px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.35);
+    font-style: italic;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-2 { grid-template-columns: 1fr; }
+    .fighters-grid { grid-template-columns: 1fr; }
+    .fronts-grid { grid-template-columns: 1fr; }
+    .guide-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline::before { left: 20px; }
+    .tl-item { flex-direction: column !important; }
+    .tl-content { width: 90%; margin: 0 0 0 40px !important; }
+    .tl-dot { left: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-title">RASHTRA GAURAV OLYMPIAD</div>
+  <div class="nav-pages">
+    <div class="nav-dot active" onclick="scrollTo('p1',this)">1</div>
+    <div class="nav-dot" onclick="scrollTo('p2',this)">2</div>
+    <div class="nav-dot" onclick="scrollTo('p3',this)">3</div>
+    <div class="nav-dot" onclick="scrollTo('p4',this)">4</div>
+    <div class="nav-dot" onclick="scrollTo('p5',this)">5</div>
+    <div class="nav-dot" onclick="scrollTo('p6',this)">6</div>
+    <div class="nav-dot" onclick="scrollTo('p7',this)">7</div>
+  </div>
+</nav>
+
+<div class="booklet">
+
+<!-- ======= PAGE 1: COVER ======= -->
+<section class="page-1" id="p1">
+  <div class="triband"></div>
+  <div class="triband-bottom"></div>
+  <div class="mandala-bg"></div>
+
+  <div class="cover-content">
+    <div class="cover-badge">National Patriotism Olympiad Series</div>
+    <div class="cover-hindi">राष्ट्र गौरव ओलंपियाड</div>
+    <div class="cover-title">
+      <div class="word-rashtra">RASHTRA</div>
+      <div class="word-gaurav">GAURAV</div>
+      <div class="word-olympiad">OLYMPIAD</div>
+    </div>
+    <div class="cover-subtitle">Celebrating the Souls Who Built Our Nation</div>
+
+    <div class="chakra-wrap">
+      <svg class="chakra" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#C8971F" stroke-width="2"/>
+        <circle cx="50" cy="50" r="8" fill="#C8971F"/>
+        <circle cx="50" cy="50" r="5" fill="none" stroke="#16213e" stroke-width="2"/>
+        <!-- 24 spokes -->
+        <g stroke="#C8971F" stroke-width="1.5">
+          <line x1="50" y1="5" x2="50" y2="15"/>
+          <line x1="50" y1="85" x2="50" y2="95"/>
+          <line x1="5" y1="50" x2="15" y2="50"/>
+          <line x1="85" y1="50" x2="95" y2="50"/>
+          <line x1="12.7" y1="12.7" x2="19.8" y2="19.8"/>
+          <line x1="80.2" y1="80.2" x2="87.3" y2="87.3"/>
+          <line x1="87.3" y1="12.7" x2="80.2" y2="19.8"/>
+          <line x1="19.8" y1="80.2" x2="12.7" y2="87.3"/>
+          <line x1="50" y1="5" x2="50" y2="15"/>
+          <line x1="73.9" y1="7.6" x2="71.2" y2="17.2"/>
+          <line x1="26.1" y1="7.6" x2="28.8" y2="17.2"/>
+          <line x1="92.4" y1="26.1" x2="82.8" y2="28.8"/>
+          <line x1="7.6" y1="26.1" x2="17.2" y2="28.8"/>
+          <line x1="92.4" y1="73.9" x2="82.8" y2="71.2"/>
+          <line x1="7.6" y1="73.9" x2="17.2" y2="71.2"/>
+          <line x1="73.9" y1="92.4" x2="71.2" y2="82.8"/>
+          <line x1="26.1" y1="92.4" x2="28.8" y2="82.8"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cover-fighters">
+      <div class="fighter-chip">Bhagat Singh</div>
+      <div class="fighter-chip">Rani Laxmibai</div>
+      <div class="fighter-chip">Subhas Chandra Bose</div>
+      <div class="fighter-chip">B.R. Ambedkar</div>
+      <div class="fighter-chip">Kanaklata Barua</div>
+      <div class="fighter-chip">Tirot Sing</div>
+      <div class="fighter-chip">Savitribai Phule</div>
+      <div class="fighter-chip">Alluri Sitarama Raju</div>
+    </div>
+
+    <div class="cover-year">BOOKLET DEMO — 2025 · CLASS 3 TO CLASS 12</div>
+  </div>
+</section>
+
+<!-- ======= PAGE 2: PLEDGE + LETTER ======= -->
+<section class="page-2" id="p2">
+  <div class="page-section-left">
+    <div class="section-tag left-tag">Page 2 · Section A</div>
+    <div class="pledge-title">The National<br>Pledge</div>
+    <div class="pledge-text">
+      India is my country and all Indians are my brothers and sisters.<br><br>
+      I love my country and I am proud of its rich and varied heritage. I shall always strive to be worthy of it.<br><br>
+      I shall give my parents, teachers and all elders respect, and treat everyone with courtesy.<br><br>
+      To my country and my people, I pledge my devotion. In their well-being and prosperity alone lies my happiness.
+    </div>
+    <div class="did-you-know">
+      <div class="dyk-label">✦ Did You Know?</div>
+      <div class="dyk-fact">Bhagat Singh was only <strong style="color:white">23 years old</strong> when he was hanged. He had spent his last hours reading. The book was still in his hand when they came for him.</div>
+    </div>
+    <div class="did-you-know" style="margin-top:16px;">
+      <div class="dyk-label">✦ Did You Know?</div>
+      <div class="dyk-fact">Kanaklata Barua was just <strong style="color:white">17 years old</strong> when she was shot dead carrying the national flag during the Quit India Movement in Assam.</div>
+    </div>
+  </div>
+
+  <div class="page-section-right">
+    <div class="section-tag right-tag">Page 2 · Section B</div>
+    <div class="letter-title">A Letter to <em>You,</em><br>Dear Student</div>
+    <div class="letter-body">
+      <p>Before you answer a single question in this olympiad, we want you to know something.</p>
+      <p>You are holding in your hands the stories of people who <span class="highlight">never got to see the free India you were born into.</span></p>
+      <p>They were students like you. They had families they loved. They had dreams for their future. And they chose to give all of it up — so that one day, a child like you could go to school freely, speak freely, and live without fear.</p>
+      <p>Every question in this olympiad is not just a question. It is a tribute to a name that deserves to be remembered.</p>
+      <p>Read every story carefully. Not for marks — but because <span class="highlight">these people earned the right to be known.</span></p>
+    </div>
+    <div class="letter-sig">— The Rashtra Gaurav Olympiad Committee</div>
+  </div>
+</section>
+
+<!-- ======= PAGE 3: TIMELINE ======= -->
+<section class="page-3" id="p3">
+  <div class="page-header">
+    <div class="page-num">Page 3 · The Spine of History</div>
+    <h2>THE <span>FREEDOM</span> TIMELINE</h2>
+    <p>From the first spark to the final dawn — 190 years of struggle</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item left">
+      <div class="tl-content">
+        <div class="tl-year">1757</div>
+        <div class="tl-event">Battle of Plassey</div>
+        <div class="tl-desc">British East India Company defeats Nawab Siraj ud-Daulah. The colonial dominance over India begins.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item right">
+      <div class="tl-content">
+        <div class="tl-year">1857</div>
+        <div class="tl-event">First War of Independence</div>
+        <div class="tl-desc">Mangal Pandey lights the flame. Rani Laxmibai, Tantia Tope, Nana Saheb rise. India's first organised revolt against British rule.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item left">
+      <div class="tl-content">
+        <div class="tl-year">1905</div>
+        <div class="tl-event">Partition of Bengal & Swadeshi</div>
+        <div class="tl-desc">Lord Curzon divides Bengal. Indians respond with the Swadeshi movement — boycotting British goods, building Indian industry.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item right">
+      <div class="tl-content">
+        <div class="tl-year">1919</div>
+        <div class="tl-event">Jallianwala Bagh Massacre</div>
+        <div class="tl-desc">General Dyer orders firing on unarmed civilians in Amritsar. Hundreds killed. A nation's anger turns to resolve.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item left">
+      <div class="tl-content">
+        <div class="tl-year">1930</div>
+        <div class="tl-event">Dandi Salt March</div>
+        <div class="tl-desc">Gandhi walks 240 miles to the sea to make salt. A single act of civil disobedience shakes an empire.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item right">
+      <div class="tl-content">
+        <div class="tl-year">1931</div>
+        <div class="tl-event">Bhagat Singh Executed</div>
+        <div class="tl-desc">23-year-old revolutionary Bhagat Singh, Sukhdev, and Rajguru are hanged. A nation mourns. A generation is inspired.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item left">
+      <div class="tl-content">
+        <div class="tl-year">1942</div>
+        <div class="tl-event">Quit India Movement</div>
+        <div class="tl-desc">"Do or Die" — Gandhi's call launches the most aggressive non-violent uprising. Thousands imprisoned, including Nehru and Gandhi.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item right">
+      <div class="tl-content">
+        <div class="tl-year">1947</div>
+        <div class="tl-event">Independence — 15 August</div>
+        <div class="tl-desc">At the stroke of midnight, India awakens to freedom. Nehru speaks. A flag rises. 190 years of struggle find their answer.</div>
+      </div>
+      <div class="tl-dot" style="background: var(--saffron);"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======= PAGE 4: FIGHTER PROFILES ======= -->
+<section class="page-4" id="p4">
+  <div class="page-header">
+    <div class="page-num">Page 4 · Freedom Fighter Profiles</div>
+    <h2>THE <span style="color:var(--saffron)">WARRIORS</span></h2>
+    <p>Known and unknown — every corner of India sent its bravest</p>
+  </div>
+
+  <div class="fighters-grid">
+
+    <div class="fighter-card">
+      <div class="fighter-card-header fc-h-saffron">
+        <div class="fighter-avatar">⚔️</div>
+        <div class="fighter-region-tag">Punjab</div>
+      </div>
+      <div class="fighter-card-body">
+        <div class="fc-name">Bhagat Singh</div>
+        <div class="fc-years">1907 — 1931</div>
+        <div class="fc-row">
+          <div class="fc-row-label">Who They Were</div>
+          <div class="fc-row-text">A fearless young revolutionary who believed in active resistance against British rule from his teenage years.</div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-row-label">What They Sacrificed</div>
+          <div class="fc-row-text">Hanged at just 23. His last hours were spent reading, not praying — a final act of defiance.</div>
+        </div>
+        <div class="fc-legacy">He showed that courage has no minimum age.</div>
+      </div>
+    </div>
+
+    <div class="fighter-card">
+      <div class="fighter-card-header fc-h-maroon">
+        <div class="fighter-avatar">🏹</div>
+        <div class="fighter-region-tag">Uttar Pradesh</div>
+      </div>
+      <div class="fighter-card-body">
+        <div class="fc-name">Rani Laxmibai</div>
+        <div class="fc-years">1828 — 1858</div>
+        <div class="fc-row">
+          <div class="fc-row-label">Who They Were</div>
+          <div class="fc-row-text">Queen of Jhansi who refused British annexation of her kingdom and personally led soldiers into battle.</div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-row-label">What They Sacrificed</div>
+          <div class="fc-row-text">Died on the battlefield at 29, sword in hand. She tied her infant son to her back as she fought.</div>
+        </div>
+        <div class="fc-legacy">The first woman soldier of India's freedom story.</div>
+      </div>
+    </div>
+
+    <div class="fighter-card">
+      <div class="fighter-card-header fc-h-navy">
+        <div class="fighter-avatar">✍️</div>
+        <div class="fighter-region-tag">Maharashtra</div>
+      </div>
+      <div class="fighter-card-body">
+        <div class="fc-name">B.R. Ambedkar</div>
+        <div class="fc-years">1891 — 1956</div>
+        <div class="fc-row">
+          <div class="fc-row-label">Who They Were</div>
+          <div class="fc-row-text">Architect of India's Constitution. Fought caste discrimination at every level throughout his life and career.</div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-row-label">What They Sacrificed</div>
+          <div class="fc-row-text">Faced humiliation for being born Dalit. Turned every insult into fuel for justice and equality.</div>
+        </div>
+        <div class="fc-legacy">He gave every Indian the right to be treated as equal.</div>
+      </div>
+    </div>
+
+    <div class="fighter-card">
+      <div class="fighter-card-header fc-h-green">
+        <div class="fighter-avatar">🌺</div>
+        <div class="fighter-region-tag">Assam</div>
+      </div>
+      <div class="fighter-card-body">
+        <div class="fc-name">Kanaklata Barua</div>
+        <div class="fc-years">1924 — 1942</div>
+        <div class="fc-row">
+          <div class="fc-row-label">Who They Were</div>
+          <div class="fc-row-text">A 17-year-old girl from Assam who led a procession during Quit India Movement carrying the national flag.</div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-row-label">What They Sacrificed</div>
+          <div class="fc-row-text">Shot by police while leading the flag march. She fell — but the next person picked up the flag and kept walking.</div>
+        </div>
+        <div class="fc-legacy">Proof that freedom needed everyone, even the youngest.</div>
+      </div>
+    </div>
+
+    <div class="fighter-card">
+      <div class="fighter-card-header fc-h-gold">
+        <div class="fighter-avatar">🪘</div>
+        <div class="fighter-region-tag">Meghalaya</div>
+      </div>
+      <div class="fighter-card-body">
+        <div class="fc-name">Tirot Sing</div>
+        <div class="fc-years">1802 — 1835</div>
+        <div class="fc-row">
+          <div class="fc-row-label">Who They Were</div>
+          <div class="fc-row-text">Chief of the Khasi tribe of Northeast India who led one of the earliest armed resistances against British expansion.</div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-row-label">What They Sacrificed</div>
+          <div class="fc-row-text">Captured after 4 years of guerrilla warfare. Died in prison. His resistance predates the 1857 revolt.</div>
+        </div>
+        <div class="fc-legacy">The Northeast was never silent — Tirot Sing proved it first.</div>
+      </div>
+    </div>
+
+    <div class="fighter-card">
+      <div class="fighter-card-header fc-h-purple">
+        <div class="fighter-avatar">📚</div>
+        <div class="fighter-region-tag">Maharashtra</div>
+      </div>
+      <div class="fighter-card-body">
+        <div class="fc-name">Savitribai Phule</div>
+        <div class="fc-years">1831 — 1897</div>
+        <div class="fc-row">
+          <div class="fc-row-label">Who They Were</div>
+          <div class="fc-row-text">India's first female teacher who opened the first school for girls in 1848 when it was considered a sin to educate them.</div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-row-label">What They Sacrificed</div>
+          <div class="fc-row-text">Had dung and stones thrown at her daily as she walked to school. Carried a spare sari because of this. She never stopped.</div>
+        </div>
+        <div class="fc-legacy">Every girl in school today walks on the path she broke open.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======= PAGE 5: OTHER FRONTS ======= -->
+<section class="page-5" id="p5">
+  <div class="page-header">
+    <div class="page-num">Page 5 · The Untold Sides of Freedom</div>
+    <h2>THE OTHER <span>FRONTS</span></h2>
+    <p>You don't need a gun to be a freedom fighter</p>
+  </div>
+
+  <div class="fronts-grid">
+
+    <div class="front-card fc-social" data-icon="✊">
+      <span class="front-icon">✊</span>
+      <div class="front-subtitle">Social Reform Front</div>
+      <div class="front-title">Fighting from Within</div>
+      <div class="front-body">
+        While soldiers fought on battlefields, these warriors fought the inequalities that colonialism fed on — caste discrimination, denial of education to women, and untouchability. They believed that winning freedom from Britain meant nothing if Indians still oppressed each other.
+      </div>
+      <div class="front-names">
+        <span class="front-name-chip">B.R. Ambedkar</span>
+        <span class="front-name-chip">Periyar</span>
+        <span class="front-name-chip">Savitribai Phule</span>
+        <span class="front-name-chip">Jyotirao Phule</span>
+        <span class="front-name-chip">Pandita Ramabai</span>
+      </div>
+    </div>
+
+    <div class="front-card fc-literary" data-icon="🖊️">
+      <span class="front-icon">🖊️</span>
+      <div class="front-subtitle">Literary & Artistic Front</div>
+      <div class="front-title">The Ink Warriors</div>
+      <div class="front-body">
+        Words were weapons. Poems were pamphlets. Songs were war cries. These writers and artists gave millions of ordinary Indians the language for their anger and the imagery for their dreams. They made the revolution feel and sound like something worth fighting for.
+      </div>
+      <div class="front-names">
+        <span class="front-name-chip">Rabindranath Tagore</span>
+        <span class="front-name-chip">Subramania Bharati</span>
+        <span class="front-name-chip">Bankim Chandra</span>
+        <span class="front-name-chip">Premchand</span>
+      </div>
+    </div>
+
+    <div class="front-card fc-international" data-icon="🌍">
+      <span class="front-icon">🌍</span>
+      <div class="front-subtitle">International Front</div>
+      <div class="front-title">The Global Fight</div>
+      <div class="front-body">
+        India's freedom struggle was not confined to India. Indian revolutionaries were active in Europe, America, Canada, and Southeast Asia. They raised funds, spread awareness, lobbied governments, and built international pressure that made British rule increasingly untenable.
+      </div>
+      <div class="front-names">
+        <span class="front-name-chip">Madam Bhikaji Cama</span>
+        <span class="front-name-chip">Lala Hardayal</span>
+        <span class="front-name-chip">Shyamji Krishna Varma</span>
+        <span class="front-name-chip">Rash Behari Bose</span>
+      </div>
+    </div>
+
+    <div class="front-card fc-economic" data-icon="🪙">
+      <span class="front-icon">🪙</span>
+      <div class="front-subtitle">Economic Resistance Front</div>
+      <div class="front-title">The Boycott Battle</div>
+      <div class="front-body">
+        The British Empire ran on Indian money, Indian trade, and Indian labour. The Swadeshi movement weaponised economics — boycott British cloth, burn British goods, build Indian industries. Every kurta made of khadi was an act of political defiance.
+      </div>
+      <div class="front-names">
+        <span class="front-name-chip">Mahatma Gandhi</span>
+        <span class="front-name-chip">Bal Gangadhar Tilak</span>
+        <span class="front-name-chip">Bipin Chandra Pal</span>
+        <span class="front-name-chip">Lala Lajpat Rai</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="front-closing">
+    <div class="front-closing-text">
+      Freedom was not won on one front by one kind of person.<br>
+      It was won on <strong>every front, by everyone</strong> — in every language,<br>from every religion, from every corner of India.
+    </div>
+  </div>
+</section>
+
+<!-- ======= PAGE 6: QUESTION PAPER ======= -->
+<section class="page-6" id="p6">
+
+  <div class="paper-header-bar">
+    <div class="ph-left">
+      <div class="ph-title">OLYMPIAD QUESTION PAPER</div>
+      <div class="ph-sub">Rashtra Gaurav Olympiad · Sample Paper</div>
+    </div>
+    <div class="ph-right">
+      <div class="ph-stat"><div class="ph-stat-val">40</div><div class="ph-stat-label">Questions</div></div>
+      <div class="ph-stat"><div class="ph-stat-val">60</div><div class="ph-stat-label">Minutes</div></div>
+      <div class="ph-stat"><div class="ph-stat-val">100</div><div class="ph-stat-label">Marks</div></div>
+    </div>
+  </div>
+
+  <div class="tier-tabs">
+    <div class="tier-tab active" onclick="switchTier('t1',this)">
+      <span class="tier-label">Class 3–4</span>
+      Tier 1 · Stories
+    </div>
+    <div class="tier-tab" onclick="switchTier('t2',this)">
+      <span class="tier-label">Class 5–7</span>
+      Tier 2 · Events
+    </div>
+    <div class="tier-tab" onclick="switchTier('t3',this)">
+      <span class="tier-label">Class 8–10</span>
+      Tier 3 · Struggle
+    </div>
+    <div class="tier-tab" onclick="switchTier('t4',this)">
+      <span class="tier-label">Class 11–12</span>
+      Tier 4 · Analysis
+    </div>
+  </div>
+
+  <!-- TIER 1 -->
+  <div class="questions-area active" id="t1">
+    <div class="q-section-title">Section A · Picture Questions (Look and Answer)</div>
+
+    <div class="q-item">
+      <div class="q-num">Q1 · 2 Marks</div>
+      <div class="q-text">This brave queen of Jhansi fought the British in 1857 with a sword. She tied her baby son to her back as she rode into battle. Who is she?</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">A</div>Indira Gandhi</div>
+        <div class="q-opt correct" onclick="selectOpt(this,true)"><div class="q-opt-letter">B</div>Rani Laxmibai ✓</div>
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">C</div>Sarojini Naidu</div>
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">D</div>Kasturba Gandhi</div>
+      </div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-num">Q2 · 2 Marks</div>
+      <div class="q-text">Bhagat Singh was only _______ years old when he was hanged by the British. Fill in the blank.</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">A</div>19 years</div>
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">B</div>30 years</div>
+        <div class="q-opt correct" onclick="selectOpt(this,true)"><div class="q-opt-letter">C</div>23 years ✓</div>
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">D</div>25 years</div>
+      </div>
+    </div>
+
+    <div class="q-section-title">Section B · Match the Freedom Fighter</div>
+    <div class="q-item">
+      <div class="q-num">Q3 · 4 Marks</div>
+      <div class="q-text">Draw a line to match each freedom fighter to their home state:</div>
+      <div class="q-match-grid">
+        <div class="q-match-item">🦁 Bhagat Singh</div><div class="q-match-item">→ Punjab</div>
+        <div class="q-match-item">🌺 Kanaklata Barua</div><div class="q-match-item">→ Assam</div>
+        <div class="q-match-item">🏹 Rani Laxmibai</div><div class="q-match-item">→ Uttar Pradesh</div>
+        <div class="q-match-item">🪘 Tirot Sing</div><div class="q-match-item">→ Meghalaya</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIER 2 -->
+  <div class="questions-area" id="t2">
+    <div class="q-section-title">Section A · Multiple Choice Questions</div>
+    <div class="q-item">
+      <div class="q-num">Q1 · 2 Marks</div>
+      <div class="q-text">Gandhi's Dandi March was a protest against which British law or tax?</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">A</div>The Rowlatt Act</div>
+        <div class="q-opt correct" onclick="selectOpt(this,true)"><div class="q-opt-letter">B</div>The Salt Tax ✓</div>
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">C</div>The Press Act</div>
+        <div class="q-opt" onclick="selectOpt(this,false)"><div class="q-opt-letter">D</div>The Arms Act</div>
+      </div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q2 · 3 Marks</div>
+      <div class="q-text">Name two freedom fighters from the Northeast region of India who fought against British rule. Write one thing you know about each of them.</div>
+      <div class="q-essay-box">Write your answer here on the lines provided...</div>
+    </div>
+
+    <div class="q-section-title">Section B · True or False with Reason</div>
+    <div class="q-item">
+      <div class="q-num">Q3 · 3 Marks</div>
+      <div class="q-text">"Only men fought for India's freedom." — Is this statement TRUE or FALSE? Give one reason for your answer with an example.</div>
+      <div class="q-essay-box">Write TRUE or FALSE, then your reason...</div>
+    </div>
+  </div>
+
+  <!-- TIER 3 -->
+  <div class="questions-area" id="t3">
+    <div class="q-section-title">Section A · Source-Based Question</div>
+    <div class="q-item">
+      <div class="q-num">Q1 · 5 Marks</div>
+      <div class="q-text">Read this statement and answer the questions below: <br><br><em style="background:#fff3e0;padding:10px;display:block;border-left:3px solid var(--saffron);margin-top:8px;">"I have been given the task of burning a candle from both ends. But I shall burn so brightly that the darkness cannot last." — attributed to Bhagat Singh</em><br><br>
+      (a) What did Bhagat Singh mean by "burning from both ends"? (b) How does this connect to his revolutionary methods? (c) Do you think peaceful or armed resistance was more effective? Give reasons.</div>
+      <div class="q-essay-box">Write your detailed answer here...</div>
+    </div>
+
+    <div class="q-section-title">Section B · Map-Based Question</div>
+    <div class="q-item">
+      <div class="q-num">Q2 · 4 Marks</div>
+      <div class="q-text">On the outline map of India provided in your answer sheet, mark and label: (a) Jallianwala Bagh, Amritsar (b) Dandi, Gujarat — site of the Salt March (c) Jhansi, Uttar Pradesh (d) Your own state — and name one freedom fighter from it.</div>
+      <div style="background:#e8f5e0;border:2px dashed var(--green);border-radius:8px;padding:20px;text-align:center;color:var(--green-dark);font-family:'DM Sans',sans-serif;font-size:13px;margin-top:10px;">📍 Outline Map of India — Printed on Answer Sheet</div>
+    </div>
+  </div>
+
+  <!-- TIER 4 -->
+  <div class="questions-area" id="t4">
+    <div class="q-section-title">Section A · Comparative Analysis Essay</div>
+    <div class="q-item">
+      <div class="q-num">Q1 · 10 Marks</div>
+      <div class="q-text">Compare and contrast the approaches of Mahatma Gandhi and Bhagat Singh to achieving India's independence. In your essay: (a) Explain what each leader believed was the correct path to freedom. (b) Describe what each sacrificed personally. (c) Evaluate: In your view, could India have achieved independence without BOTH approaches existing simultaneously? Justify your position with historical evidence. (Minimum 400 words)</div>
+      <div class="q-essay-box" style="min-height:180px;">Write your essay here on the lined pages provided in the answer booklet...</div>
+    </div>
+
+    <div class="q-section-title">Section B · Connect Past to Present</div>
+    <div class="q-item">
+      <div class="q-num">Q2 · 5 Marks</div>
+      <div class="q-text">B.R. Ambedkar fought for equality and wrote the Constitution to give every Indian equal rights. <strong>Today in 2025</strong> — identify one area in Indian society where you believe Ambedkar's vision is still being fully realised, and one area where work still remains. Use specific examples and suggest one concrete step that could be taken.</div>
+      <div class="q-essay-box">Your answer connecting history to today...</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======= PAGE 7: PARENT GUIDE + FINAL QUESTION ======= -->
+<section class="page-7" id="p7">
+  <div class="page-header">
+    <div class="page-num" style="color: rgba(255,255,255,0.4);">Page 7 · For Families & Teachers</div>
+    <h2 style="color:white;">5 WAYS TO <span style="color:#5fce7a;">PREPARE</span></h2>
+    <p style="color:rgba(255,255,255,0.4);">The olympiad is just the beginning — these activities make it a family journey</p>
+  </div>
+
+  <div class="guide-grid">
+    <div class="guide-card">
+      <div class="guide-num">01</div>
+      <span class="guide-icon">🏛️</span>
+      <div class="guide-title">Visit a Memorial</div>
+      <div class="guide-desc">Take your child to a local freedom fighter memorial, museum, or historical site. Let them stand where history stood.</div>
+    </div>
+    <div class="guide-card">
+      <div class="guide-num">02</div>
+      <span class="guide-icon">🎬</span>
+      <div class="guide-title">Watch Together</div>
+      <div class="guide-desc">Watch a documentary or historical film as a family. Discuss what you saw. Ask your child: "What surprised you most?"</div>
+    </div>
+    <div class="guide-card">
+      <div class="guide-num">03</div>
+      <span class="guide-icon">👴</span>
+      <div class="guide-title">Interview an Elder</div>
+      <div class="guide-desc">Find a grandparent or elder who has memories of independence or partition. Record their story. Every family has history.</div>
+    </div>
+    <div class="guide-card">
+      <div class="guide-num">04</div>
+      <span class="guide-icon">📖</span>
+      <div class="guide-title">Read a Regional Poem</div>
+      <div class="guide-desc">Find a poem written in your regional language during the freedom era. Read it aloud together and discuss its meaning.</div>
+    </div>
+    <div class="guide-card">
+      <div class="guide-num">05</div>
+      <span class="guide-icon">🍛</span>
+      <div class="guide-title">Cook Their Food</div>
+      <div class="guide-desc">Cook a traditional dish from the state of your chosen freedom fighter. Food is culture, culture is identity, identity is nation.</div>
+    </div>
+  </div>
+
+  <div class="final-question">
+    <div class="final-q-label">✦ The Question That Stays With You ✦</div>
+    <div class="final-q-text">
+      "Now that you know what they gave up for you —<br>
+      what will you give back to India?"
+    </div>
+    <div class="final-q-sub">Not an exam question. Not for marks. Just a question to carry with you.</div>
+  </div>
+</section>
+
+</div><!-- end booklet -->
+
+<script>
+  function scrollTo(id, dotEl) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+    dotEl.classList.add('active');
+  }
+
+  // Update active dot on scroll
+  const sections = ['p1','p2','p3','p4','p5','p6','p7'];
+  const dots = document.querySelectorAll('.nav-dot');
+  window.addEventListener('scroll', () => {
+    let current = 0;
+    sections.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 100) current = i;
+    });
+    dots.forEach(d => d.classList.remove('active'));
+    dots[current].classList.add('active');
+  });
+
+  function selectOpt(el, isCorrect) {
+    const parent = el.closest('.q-options');
+    parent.querySelectorAll('.q-opt').forEach(o => o.classList.remove('correct'));
+    if(isCorrect) el.classList.add('correct');
+  }
+
+  function switchTier(tierId, tabEl) {
+    document.querySelectorAll('.questions-area').forEach(a => a.classList.remove('active'));
+    document.querySelectorAll('.tier-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tierId).classList.add('active');
+    tabEl.classList.add('active');
+  }
+</script>
+</body>
+</html>
